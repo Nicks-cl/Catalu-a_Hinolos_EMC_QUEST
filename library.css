@@ -35,9 +35,9 @@ body {
   left: 0;
   z-index: 100;
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   padding: 1.25rem 6%;
   background: rgba(13, 11, 20, 0.85);
   border-bottom: 1px solid rgba(212, 175, 55, 0.2);
@@ -53,9 +53,54 @@ body {
   text-transform: uppercase;
 }
 
-.start-quiz-btn {
+.library-brand {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.library-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.library-title-row .brand-crest {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+.player-name-display {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  min-width: 0;
+}
+
+.header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.start-quiz-btn,
+.logout-btn {
   position: relative;
-  padding: 0.95rem 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  padding: 0.95rem 0.75rem;
   overflow: hidden;
   border: 1px solid var(--accent-gold);
   background: rgba(13, 11, 20, 0.7);
@@ -69,13 +114,19 @@ body {
   transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.start-quiz-btn:hover {
+.start-quiz-btn {
+  text-decoration: none;
+}
+
+.start-quiz-btn:hover,
+.logout-btn:hover {
   background: var(--accent-gold);
   color: var(--bg-obsidian);
   box-shadow: 0 0 26px rgba(212, 175, 55, 0.45);
 }
 
-.start-quiz-btn:focus-visible {
+.start-quiz-btn:focus-visible,
+.logout-btn:focus-visible {
   outline: 2px solid var(--text-parchment);
   outline-offset: 4px;
 }
@@ -259,19 +310,85 @@ body {
   font-size: 1.15rem;
 }
 
+body[data-theme="light"] .header {
+  background: rgba(250, 248, 242, 0.94);
+  border-bottom-color: rgba(80, 65, 35, 0.22);
+}
+
+body[data-theme="light"] .start-quiz-btn,
+body[data-theme="light"] .logout-btn {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+body[data-theme="light"] .guide-hero,
+body[data-theme="light"] .guide-section,
+body[data-theme="light"] .teaching-tip,
+body[data-theme="light"] .analogy {
+  border-color: rgba(80, 65, 35, 0.2);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 50px rgba(50, 40, 20, 0.1);
+}
+
+body[data-theme="light"] .guide-subtitle,
+body[data-theme="light"] .guide-section p,
+body[data-theme="light"] .guide-section li {
+  color: rgba(41, 37, 31, 0.88);
+}
+
+body[data-theme="light"] .guide-section h3,
+body[data-theme="light"] .guide-section code {
+  color: #6f5210;
+}
+
+body[data-theme="light"] .guide-section pre {
+  border-color: rgba(80, 65, 35, 0.2);
+  background: #f0ecdf;
+}
+
+body[data-theme="light"] .learning-guide table {
+  background: rgba(0, 0, 0, 0.02);
+}
+
 @media (max-width: 640px) {
   .header {
+    grid-template-columns: 1fr auto;
     padding: 1rem 5%;
+  }
+
+  .library-brand {
+    grid-column: 1;
+    grid-row: 1;
   }
 
   .header-title {
     max-width: 180px;
-    font-size: 0.82rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
   }
 
-  .start-quiz-btn {
-    padding: 0.75rem 1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
+  .library-title-row .brand-crest {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+  }
+
+  .player-name-display {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 0.5rem;
+  }
+
+  .start-quiz-btn,
+  .logout-btn {
+    width: 5.5rem;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
   }
 }

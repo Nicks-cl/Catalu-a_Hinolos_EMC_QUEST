@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EMC Quest — Enter the Arcane</title>
+  <link rel="icon" type="image/svg+xml" href="gold-ring-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -13,13 +14,13 @@
 
   <header class="site-header">
     <a href="#" class="brand">
-      <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <polygon points="20,2 38,20 20,38 2,20" stroke="#D4AF37" stroke-width="1.2"/>
-        <circle cx="20" cy="20" r="10" stroke="#D4AF37" stroke-width="1"/>
-        <circle cx="20" cy="20" r="2.5" fill="#D4AF37"/>
-      </svg>
+      <img class="brand-crest" src="gold-ring-logo.svg" alt="">
       <span>EMC QUEST</span>
     </a>
+    <div class="theme-controls" role="group" aria-label="Color theme">
+      <button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+    </div>
   </header>
 
   <main>
@@ -63,7 +64,20 @@
         <p class="hero-subtitle">
           "Let your curiosity lead you beyond the web, uncover the hidden structure, unlock the secrets of design, and discover the truth behind every digital creation."
         </p>
-        <a href="library.html" class="btn-arcane">Enter Quest</a>
+        <form class="player-name-form" id="player-name-form">
+          <label for="player-name-input">Enter your Fullname to begin</label>
+          <input
+            id="player-name-input"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="60"
+            pattern=".*\S.*"
+            title="Please enter at least one non-space character."
+            required
+          >
+          <button type="submit" class="btn-arcane">Enter Quest</button>
+        </form>
       </div>
     </section>
   </main>
@@ -77,5 +91,14 @@
     <p>&copy; 2026 EMC Quest. Guarded in Obsidian &amp; Gold.</p>
   </footer>
 
+  <script>
+    document.getElementById("player-name-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("player-name-input").value.trim();
+      localStorage.setItem("playerName", name);
+      window.location.href = "library.html";
+    });
+  </script>
+  <script src="theme.js"></script>
 </body>
 </html>

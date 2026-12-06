@@ -4,15 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Beyond the screen</title>
+  <link rel="icon" type="image/svg+xml" href="gold-ring-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="library.css" />
 </head>
 <body>
   <header class="header">
-    <h1 class="header-title">Beyond the Screen</h1>
-    <a class="start-quiz-btn" href="quiz.html">Start Quiz</a>
+    <div class="library-brand">
+      <div class="library-title-row">
+        <img class="brand-crest" src="gold-ring-logo.svg" alt="">
+        <h1 class="header-title">Beyond the Screen</h1>
+      </div>
+      <div class="theme-controls" role="group" aria-label="Color theme">
+        <button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+      </div>
+    </div>
+    <span class="player-name-display" id="player-name"></span>
+    <div class="header-actions">
+      <a class="start-quiz-btn" href="quiz.html">Start Quiz</a>
+      <a class="logout-btn" href="index.html">Logout</a>
+    </div>
   </header>
 
   <main class="library-main">
@@ -502,5 +517,18 @@ button:hover {
       </section>
     </article>
   </main>
+  <script>
+    const playerName = localStorage.getItem("playerName");
+    if (playerName) {
+      document.getElementById("player-name").textContent = playerName;
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      localStorage.removeItem("playerName");
+      window.location.href = "login.html";
+    });
+
+  </script>
+  <script src="theme.js"></script>
 </body>
 </html>

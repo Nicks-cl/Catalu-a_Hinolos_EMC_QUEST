@@ -26,7 +26,6 @@
     <span class="player-name-display" id="player-name"></span>
     <div class="header-actions">
       <a class="start-quiz-btn" href="quiz.html">Start Quiz</a>
-      <a class="logout-btn" href="index.html">Logout</a>
     </div>
   </header>
 
@@ -522,11 +521,6 @@ button:hover {
     if (playerName) {
       document.getElementById("player-name").textContent = playerName;
     }
-
-    document.getElementById("logout-btn").addEventListener("click", function () {
-      localStorage.removeItem("playerName");
-      window.location.href = "login.html";
-    });
 
   </script>
   <script src="theme.js"></script>

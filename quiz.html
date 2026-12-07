@@ -24,7 +24,10 @@
       </div>
     </div>
     <span class="player-name-display" id="player-name"></span>
-    <a class="quiz-back-link" href="library.html">Back to Library</a>
+    <div class="quiz-header-actions">
+      <a class="quiz-back-link" href="library.html">Back to Library</a>
+      <a class="quiz-logout-btn" id="logout-btn" href="index.html">Logout</a>
+    </div>
   </header>
 
   <main class="quiz-main">
@@ -174,6 +177,10 @@
     if (playerName) {
       document.getElementById("player-name").textContent = playerName;
     }
+
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      localStorage.removeItem("playerName");
+    });
 
     const answers = {
       q1: { answer: "A", explanation: "HTML means HyperText Markup Language. It structures the content of webpages." },
